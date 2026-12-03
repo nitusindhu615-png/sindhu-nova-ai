@@ -1,130 +1,232 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Sindhu Nova AI</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sindhu Nova AI - Official Website</title>
+<script src="https://sdk.cashfree.com/js/v3/cashfree.js"></script>
 <style>
-body{margin:0;background:#080d19;color:#eef4ff;font-family:Arial;padding:20px}
-.wrap{max-width:900px;margin:auto}
-.card{background:#111a2c;padding:20px;margin:15px 0;border-radius:15px;border:1px solid #263550}
-button{background:#087e9a;color:white;border:0;padding:12px 18px;border-radius:9px;margin:5px;cursor:pointer}
-textarea{width:100%;height:110px;background:#080f1e;color:white;padding:10px;border:1px solid #344663;border-radius:8px;box-sizing:border-box}
-.output{white-space:pre-wrap;background:#080f1e;padding:15px;border-radius:8px;overflow-wrap:anywhere}
-.hidden{display:none}
-p{color:#aab7ce}
+*{box-sizing:border-box}
+body{margin:0;background:#080d19;color:#fff;font-family:Arial,sans-serif}
+header{padding:22px 15px;text-align:center;background:#101a2d;border-bottom:1px solid #263858}
+h1{color:#35d9ff;margin:5px}
+header p{color:#b8c9df}
+main{max-width:650px;margin:25px auto;padding:15px}
+.card{background:#111d31;border:1px solid #263858;border-radius:15px;padding:20px;margin-bottom:18px}
+h2{color:#35d9ff;margin-top:0}
+p{line-height:1.6;color:#d5e0ef}
+button,.download{display:block;width:100%;padding:14px;margin-top:12px;border:0;border-radius:9px;background:#13bce8;color:#06101b;font-weight:bold;font-size:16px;text-align:center;text-decoration:none;cursor:pointer}
+button:disabled{opacity:.5}
+input,select{width:100%;padding:13px;margin:8px 0;background:#081323;color:white;border:1px solid #38516f;border-radius:8px;font-size:16px}
+.plan{border:1px solid #38516f;padding:12px;border-radius:9px;margin:9px 0}
+.status{padding:12px;border-radius:8px;background:#081323;margin-top:12px;white-space:pre-wrap}
+.small{font-size:13px;color:#9fb2ca}
+footer{text-align:center;color:#8296b2;padding:25px}
 </style>
 </head>
 <body>
-<div class="wrap">
+
+<header>
 <h1>⚡ Sindhu Nova AI</h1>
-<p>Personal Chat • Code • APK Tools</p>
+<p>Personal Chat, Code & APK Analyzer</p>
+</header>
 
-<div class="card">
-<h2>AI Assistant</h2>
-<textarea id="chatInput" placeholder="Ask anything..."></textarea>
-<button onclick="sendAI('chatInput','chatOutput')">Send Message</button>
-<div class="output" id="chatOutput">Your answer will appear here.</div>
+<main>
+
+<section class="card">
+<h2>Welcome to Sindhu Nova AI</h2>
+<p>AI Assistant, Coding Help, APK Analyzer, DEX Explorer और APK File Explorer का उपयोग करें।</p>
+<a class="download" href="https://github.com/nitusindhu615-png/sindhu-nova-ai/raw/refs/heads/main/app-debug.apk">
+Download Sindhu Nova AI APK
+</a>
+<p class="small">APK डाउनलोड करने के बाद ऐप इंस्टॉल करें। ऐप की Paid सुविधाएँ पेमेंट सत्यापित होने पर ही चालू होनी चाहिए।</p>
+</section>
+
+<section class="card">
+<h2>Choose Your Plan</h2>
+
+<div class="plan">
+<label><input type="radio" name="hours" value="1" checked> 1 Hour — ₹50</label>
+</div>
+<div class="plan">
+<label><input type="radio" name="hours" value="2"> 2 Hours — ₹100</label>
+</div>
+<div class="plan">
+<label><input type="radio" name="hours" value="3"> 3 Hours — ₹150</label>
+</div>
+<div class="plan">
+<label><input type="radio" name="hours" value="4"> 4 Hours — ₹200</label>
 </div>
 
-<div class="card">
-<h2>Coding Help</h2>
-<textarea id="codeInput" placeholder="Enter your coding question..."></textarea>
-<button onclick="sendAI('codeInput','codeOutput')">Ask Coding Question</button>
-<div class="output" id="codeOutput">Your coding answer will appear here.</div>
-</div>
+<h2>Customer Details</h2>
+<input id="email" type="email" placeholder="Enter your email address" required>
+<input id="phone" type="tel" inputmode="numeric" maxlength="10" placeholder="Enter 10-digit mobile number" required>
 
-<div class="card">
-<h2>APK Explorer</h2>
-<input type="file" id="apkFile" accept=".apk">
-<button onclick="scanAPK()">Read APK</button>
-<div class="output" id="apkOutput">APK information will appear here.</div>
-</div>
+<button id="payButton" onclick="startPayment()">Pay Now</button>
+<div id="status" class="status">अपना प्लान चुनें और पेमेंट करें।</div>
+</section>
 
-<div class="card">
-<h2>Privacy Policy</h2>
-<p>Your messages are sent to the connected AI server to generate responses. Do not submit passwords or sensitive information.</p>
-</div>
+<section class="card">
+<h2>Payment & Account Status</h2>
+<p id="accountStatus">अभी कोई सत्यापित पेमेंट नहीं मिला है।</p>
+<button onclick="checkPayment()">Check Payment Status</button>
+</section>
 
-<div class="card">
-<h2>Terms & Conditions</h2>
-<p>AI responses may be inaccurate. Use the application lawfully. Only inspect APK files you own or are authorized to inspect.</p>
-</div>
+<section class="card">
+<h2>Features</h2>
+<p>✓ AI Assistant</p>
+<p>✓ APK Analyzer</p>
+<p>✓ DEX Class Explorer</p>
+<p>✓ Method Explorer</p>
+<p>✓ Bytecode Preview</p>
+<p>✓ APK File Explorer</p>
+<p>✓ Report Export</p>
+<p>✓ ZIP Export</p>
+</section>
 
-<div class="card">
-<h2>Contact</h2>
-<p>sindhunovaai.admin@gmail.com</p>
-</div>
-</div>
+</main>
 
-<script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
+<footer>© 2026 Sindhu Nova AI. All Rights Reserved.</footer>
+
 <script>
-const API_URL="https://sindhu-nova-ai-new.nitusindhu615.workers.dev/";
+const API = "https://sindhu-nova-ai-new.nitusindhu615.workers.dev";
+const CASHFREE_MODE = "sandbox";
 
-async function sendAI(inputId,outputId){
-const input=document.getElementById(inputId);
-const output=document.getElementById(outputId);
-const message=input.value.trim();
+const statusBox = document.getElementById("status");
+const payButton = document.getElementById("payButton");
 
-if(!message){
-output.textContent="Please enter a message.";
-return;
+function showStatus(message) {
+  statusBox.textContent = message;
 }
 
-output.textContent="Please wait...";
+async function startPayment() {
+  const email = document.getElementById("email").value.trim();
+  const phone = document.getElementById("phone").value.trim();
+  const hours = Number(document.querySelector('input[name="hours"]:checked').value);
 
-try{
-const response=await fetch(API_URL,{
-method:"POST",
-headers:{"Content-Type":"application/json"},
-body:JSON.stringify({message:message})
+  if (!email || !email.includes("@")) {
+    showStatus("कृपया सही Email Address डालें।");
+    return;
+  }
+
+  if (!/^[6-9][0-9]{9}$/.test(phone)) {
+    showStatus("कृपया सही 10 अंकों का मोबाइल नंबर डालें।");
+    return;
+  }
+
+  payButton.disabled = true;
+  showStatus("Order बनाया जा रहा है...");
+
+  try {
+    const response = await fetch(API + "/api/create-order", {
+      method: "POST",
+      headers: {"Content-Type": "application/json"},
+      body: JSON.stringify({email, phone, hours})
+    });
+
+    const data = await response.json();
+
+    if (!response.ok || data.success === false) {
+      throw new Error(data.error || "Order नहीं बन पाया।");
+    }
+
+    const paymentSessionId =
+      data.payment_session_id ||
+      data.paymentSessionId ||
+      data.payment_session;
+
+    if (!paymentSessionId) {
+      throw new Error("Worker ने payment session ID नहीं भेजी। Worker response जाँचें।");
+    }
+
+    const cashfree = Cashfree({mode: CASHFREE_MODE});
+
+    showStatus("Cashfree Payment खुल रहा है...");
+
+    await cashfree.checkout({
+      paymentSessionId: paymentSessionId,
+      redirectTarget: "_self"
+    });
+
+  } catch (error) {
+    showStatus("Payment Error: " + error.message);
+    payButton.disabled = false;
+  }
+}
+
+async function checkPayment() {
+  const params = new URLSearchParams(window.location.search);
+  const orderId = params.get("order_id");
+
+  if (!orderId) {
+    showStatus("Payment order ID नहीं मिली। पेमेंट के बाद वापस इस वेबसाइट पर आएँ।");
+    return;
+  }
+
+  showStatus("Cashfree से पेमेंट सत्यापित किया जा रहा है...");
+
+  try {
+    const response = await fetch(API + "/api/verify-payment", {
+      method: "POST",
+      headers: {"Content-Type": "application/json"},
+      body: JSON.stringify({order_id: orderId})
+    });
+
+    const data = await response.json();
+
+    if (!response.ok || data.success === false) {
+      throw new Error(data.error || "Payment अभी सत्यापित नहीं हुआ।");
+    }
+
+    if (data.success === true && (data.token || data.access_token)) {
+      const token = data.token || data.access_token;
+      localStorage.setItem("sindhu_nova_token", token);
+      document.getElementById("accountStatus").textContent =
+        "Payment verified. आपका अकाउंट सक्रिय है।";
+      showStatus("Payment सफलतापूर्वक सत्यापित हुआ।");
+      window.history.replaceState({}, document.title, window.location.pathname);
+    } else {
+      showStatus("पेमेंट की पुष्टि अभी नहीं मिली। कुछ देर बाद दोबारा जाँचें।");
+    }
+
+  } catch (error) {
+    showStatus("Verification Error: " + error.message);
+  }
+}
+
+async function checkSavedAccount() {
+  const token = localStorage.getItem("sindhu_nova_token");
+  if (!token) return;
+
+  try {
+    const response = await fetch(API + "/api/me", {
+      headers: {"Authorization": "Bearer " + token}
+    });
+
+    const data = await response.json();
+
+    if (response.ok && data.success) {
+      document.getElementById("accountStatus").textContent =
+        "आपका अकाउंट सर्वर पर सत्यापित है।";
+    } else {
+      localStorage.removeItem("sindhu_nova_token");
+      document.getElementById("accountStatus").textContent =
+        "अकाउंट की अवधि समाप्त है या सत्यापन उपलब्ध नहीं है।";
+    }
+  } catch (error) {
+    document.getElementById("accountStatus").textContent =
+      "अभी सर्वर से संपर्क नहीं हो पाया।";
+  }
+}
+
+window.addEventListener("load", () => {
+  if (new URLSearchParams(window.location.search).get("order_id")) {
+    checkPayment();
+  }
+  checkSavedAccount();
 });
-
-const data=await response.json();
-
-if(!response.ok){
-throw new Error(data.error||"Server error "+response.status);
-}
-
-if(data.reply){
-output.textContent=data.reply;
-}else{
-throw new Error(data.error||"AI reply not received. Check Worker response format.");
-}
-
-}catch(error){
-output.textContent="Error: "+error.message;
-}
-}
-
-async function scanAPK(){
-const file=document.getElementById("apkFile").files[0];
-const output=document.getElementById("apkOutput");
-
-if(!file){
-output.textContent="Please select an APK file.";
-return;
-}
-
-if(!window.JSZip){
-output.textContent="APK reader library not loaded.";
-return;
-}
-
-output.textContent="Reading APK...";
-
-try{
-const zip=await JSZip.loadAsync(file);
-const files=Object.values(zip.files).filter(x=>!x.dir);
-
-output.textContent="APK: "+file.name+
-"\nTotal files: "+files.length+
-"\n\n"+files.slice(0,300).map(x=>x.name).join("\n");
-
-}catch(error){
-output.textContent="APK reading failed: "+error.message;
-}
-}
 </script>
+
 </body>
 </html>
